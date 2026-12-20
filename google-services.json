@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "710599982629",
+    "project_id": "mengobrol-54b63",
+    "storage_bucket": "mengobrol-54b63.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:710599982629:android:7b2c15dfbae015471509cc",
+        "android_client_info": {
+          "package_name": "com.daffa.mengobrol"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAb-PHvFnVpLg_13dZ0OGwndB7oNZnERUw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
