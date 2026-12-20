@@ -1,0 +1,51 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Ambil halaman chat dan siapkan versi Android
+        run: |
+          mkdir -p www
+          curl -fsSL "https://daffa1-cloud.github.io/MengobrolV2/chat.html" -o www/index.html
+          cp android-push.js www/android-push.js
+          python3 - <<'PY'
+          import re
+          p = 'www/index.html'
+          s = open(p, encoding='utf-8').read()
+          s = re.sub(r'<script type="module">.*?</script>', '', s, flags=re.S)
+          s = s.replace('</body>', '<script src="android-push.js"></script></body>', 1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+
+      - run: npm install
+      - run: npx cap add android
+      - run: cp google-services.json android/app/google-services.json
+      - run: npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Publikasikan APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "build-${{ github.run_number }}" android/app/build/outputs/apk/debug/app-debug.apk --title "Mengobrol build ${{ github.run_number }}" --notes "APK debug"
